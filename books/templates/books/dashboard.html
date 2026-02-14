@@ -1,0 +1,55 @@
+{% extends 'books/base.html' %}
+
+{% block title %}Accueil - Dashboard{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12 mb-4">
+        <h2>Tableau de bord</h2>
+        <hr>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card text-center mb-3">
+            <div class="card-body">
+                <h5 class="card-title text-muted">Total Livres</h5>
+                <p class="display-6 fw-bold text-primary">{{ total_livres }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center mb-3">
+            <div class="card-body">
+                <h5 class="card-title text-muted">Livres Dispo</h5>
+                <p class="display-6 fw-bold text-success">{{ livres_dispo_count }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center mb-3">
+            <div class="card-body">
+                <h5 class="card-title text-muted">Auteur Principal</h5>
+                <p class="h4 mb-0">{% if top_author %}{{ top_author.nom }}{% else %}-{% endif %}</p>
+                {% if top_author %}<small class="text-muted">{{ top_author.num_books }} livres</small>{% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                Actions rapides
+            </div>
+            <div class="card-body">
+                <a href="{% url 'livre_create' %}" class="btn btn-primary me-2">Ajouter un livre</a>
+                <a href="{% url 'emprunt_create' %}" class="btn btn-success me-2">Nouvel emprunt</a>
+                <a href="{% url 'author_create' %}" class="btn btn-secondary">Nouvel auteur</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
